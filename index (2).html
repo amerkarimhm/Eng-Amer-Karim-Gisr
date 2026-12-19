@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جسر — احسب عزم وترخيم كمرة بحمل | Eng Amer Karim · AK125</title>
+<meta name="description" content="جسر: كمرة على مسندين، حدّد البحر والحمل ومكانه ومادة الكمرة، وشوف ردود الأفعال وأقصى عزم وأقصى ترخيم والإجهاد — برسم بياني حقيقي.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#eef2f5; --dim:#98a6b3; --steel:#8fb6cf; --amber:#f2c14e; --warn:#f08a8a;
+    --bg:#070d12; --bg2:#0c1620; --line:rgba(143,182,207,.22);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(880px 520px at 84% -8%, rgba(143,182,207,.16), transparent 62%),
+      radial-gradient(700px 440px at 4% 106%, rgba(242,193,78,.08), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%, var(--bg2) 60%, #050a0e 100%);
+    color:var(--ink); min-height:100vh;
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--steel); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px clamp(14px,4vw,42px);
+    border-bottom:1px solid var(--line); background:rgba(5,10,14,.84); backdrop-filter:blur(9px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:15px}
+  .brand .seal{
+    width:30px;height:30px;border-radius:8px; display:grid; place-items:center;
+    background:linear-gradient(145deg,#b6d6ea,#4a7d9c); color:#06121a; font-weight:800; font-size:12px;
+  }
+  nav.top{display:flex; gap:4px; flex-wrap:wrap}
+  nav.top a{font-size:13px; color:var(--dim); padding:6px 10px; border-radius:8px}
+  nav.top a:hover{color:var(--ink); background:rgba(143,182,207,.12); text-decoration:none}
+
+  .scene-wrap{padding:clamp(10px,2vw,18px) clamp(10px,3vw,30px) 0}
+  #scene{width:100%; height:clamp(145px,20vw,195px); display:block; border-radius:14px; border:1px solid var(--line); background:#050c12}
+  .scene-cap{display:flex; justify-content:space-between; gap:12px; padding:8px 4px 0; font-size:12.5px; color:var(--dim)}
+
+  main{max-width:1080px; margin:0 auto; padding:0 clamp(12px,3vw,24px) 60px}
+  .hero{padding:clamp(16px,3.4vw,30px) 0 4px; text-align:center}
+  h1{font-size:clamp(30px,5.6vw,50px); margin:0 0 10px; font-weight:800;
+     background:linear-gradient(180deg,#f2fbff,#8fb6cf 78%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p{margin:0 auto; max-width:640px; color:var(--dim); font-size:clamp(14px,2.1vw,16.5px); line-height:1.95}
+
+  .cols{display:grid; grid-template-columns:.9fr 1.1fr; gap:16px; margin-top:18px; align-items:start}
+  @media (max-width:880px){ .cols{grid-template-columns:1fr} }
+
+  .panel{padding:clamp(14px,2.6vw,20px); border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.035)}
+  .panel h2{font-size:13.5px; margin:0 0 10px; color:var(--steel); letter-spacing:.3px}
+  .row{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{cursor:pointer; font-family:inherit; font-size:13px; padding:7px 12px; border-radius:999px;
+        border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink)}
+  .chip:hover{background:rgba(143,182,207,.12)}
+  .chip[aria-pressed="true"]{background:linear-gradient(180deg,#b6d6ea,#5f93b3); color:#06121a; border-color:#4a7d9c; font-weight:700}
+  .field{margin-top:12px}
+  .field .top{display:flex; justify-content:space-between; font-size:13px; margin-bottom:5px}
+  .field .top b{font-family:ui-monospace,monospace; color:var(--amber)}
+  input[type=range]{width:100%; accent-color:#8fb6cf}
+  .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .btn{cursor:pointer; font-family:inherit; font-size:14.5px; font-weight:700; padding:10px 18px; border-radius:10px;
+       border:1px solid #4a7d9c; color:#06121a; background:linear-gradient(180deg,#c8e2f2,#7aa9c6)}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); font-weight:500; font-size:13px; padding:8px 13px}
+
+  .board{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#050c12}
+  #draw{width:100%; height:auto; display:block}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:8px; margin-top:12px}
+  .stat{padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(143,182,207,.07)}
+  .stat b{display:block; font-size:16px; font-family:ui-monospace,monospace; color:#eaf6ff}
+  .stat span{font-size:11.5px; color:var(--dim)}
+  .msg{margin-top:12px; font-size:13.5px; padding:10px 14px; border-radius:10px; display:none}
+  .msg.on{display:block}
+  .msg.ok{color:#cdf7e0; background:rgba(127,214,164,.1); border:1px solid rgba(127,214,164,.35)}
+  .msg.warn{color:#ffe0b0; background:rgba(242,193,78,.1); border:1px solid rgba(242,193,78,.4)}
+
+  section.about{margin-top:30px}
+  section.about h2{font-size:17px; color:var(--steel); margin:0 0 10px}
+  section.about p{color:var(--dim); line-height:1.95; font-size:14.5px; margin:0 0 10px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px}
+  .card{padding:15px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.025)}
+  .card b{display:block; margin-bottom:6px; font-size:14px}
+  .card span{color:var(--dim); font-size:13px; line-height:1.85}
+
+  footer.site{
+    border-top:1px solid var(--line); padding:22px clamp(14px,4vw,42px);
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+    color:var(--dim); font-size:13px;
+  }
+  footer.site .links{display:flex; gap:14px; flex-wrap:wrap}
+  .toast{position:fixed; inset-inline:0; bottom:20px; margin:auto; width:max-content; max-width:90vw;
+    padding:10px 18px; border-radius:999px; font-size:14px; z-index:60; pointer-events:none;
+    background:rgba(5,12,18,.96); border:1px solid var(--line); color:var(--ink);
+    opacity:0; transform:translateY(10px); transition:.25s}
+  .toast.on{opacity:1; transform:none}
+  @media (max-width:560px){ .brand .txt{display:none} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <div class="seal">AK</div>
+    <span class="txt">Eng Amer Karim · AK125</span>
+    <span style="color:var(--steel); font-weight:700">جسر</span>
+  </div>
+  <nav class="top">
+    <a href="#calc">الحساب</a>
+    <a href="#board">الرسم</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</header>
+
+<div class="scene-wrap">
+  <canvas id="scene" aria-label="مشهد: كوبري على ميّة بالليل، ونور عربيات بيعدّي عليه"></canvas>
+  <div class="scene-cap">
+    <span>كوبري على الميّة بالليل — الحمل في نص البحر بيعمل أقصى عزم</span>
+    <span id="clock">—</span>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>جسر</h1>
+    <p>كمرة على مسندين: حدّد البحر والحمل ومكانه ومادة الكمرة، وشوف ردود الأفعال وأقصى عزم وأقصى ترخيم والإجهاد — مع رسم بياني للعزم والترخيم.</p>
+  </div>
+
+  <div class="cols">
+    <section class="panel" id="calc">
+      <h2>1) المعطيات</h2>
+
+      <div class="field">
+        <div class="top"><span>البحر L</span><b id="lVal">6.0 م</b></div>
+        <input type="range" id="span" min="2" max="20" step="0.5" value="6">
+      </div>
+
+      <div class="field">
+        <div class="top"><span>الحمل P</span><b id="pVal">10.0 كيلونيوتن</b></div>
+        <input type="range" id="load" min="1" max="100" step="1" value="10">
+      </div>
+
+      <div class="field">
+        <div class="top"><span>مكان الحمل من الشمال a</span><b id="aVal">3.0 م</b></div>
+        <input type="range" id="pos" min="0" max="6" step="0.1" value="3">
+      </div>
+
+      <h2 style="margin-top:16px">مادة الكمرة</h2>
+      <div class="row" id="mats"></div>
+
+      <div class="actions">
+        <button class="btn" id="calcBtn">احسب</button>
+        <button class="btn ghost" id="copyBtn">انسخ النتيجة</button>
+        <button class="btn ghost" id="soundBtn" aria-pressed="true">الصوت: مفتوح</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </section>
+
+    <section id="board">
+      <div class="board"><canvas id="draw" width="700" height="560" aria-label="رسم الكمرة والعزم والترخيم"></canvas></div>
+      <div class="stats">
+        <div class="stat"><b id="s-r1">—</b><span>رد الفعل شمال (ك.ن)</span></div>
+        <div class="stat"><b id="s-r2">—</b><span>رد الفعل يمين (ك.ن)</span></div>
+        <div class="stat"><b id="s-m">—</b><span>أقصى عزم (ك.ن·م)</span></div>
+        <div class="stat"><b id="s-d">—</b><span>أقصى ترخيم (مم)</span></div>
+        <div class="stat"><b id="s-s">—</b><span>أقصى إجهاد (ميجا)</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="about" id="about">
+    <h2>عن جسر</h2>
+    <p>جسر بيحسب كمرة بسيطة على مسندين بقوانين الميكانيكا: ردود الأفعال من اتزان العزوم، أقصى عزم = P·a·b / L، أقصى ترخيم = P·a·b·(L²−a²)^1.5 / (9√3·L·E·I) لما a ≤ b، والإجهاد = M·c / I. كل الأرقام بوحدات SI: البحر بالمتر، الحمل بالكيلونيوتن، العزم بالكيلونيوتن·متر، الترخيم بالملّيمتر، والإجهاد بالميجاباسكال.</p>
+    <div class="grid3">
+      <div class="card"><b>قوانين حقيقية</b><span>مش تقدير بالعين — نفس معادلات المراجع.</span></div>
+      <div class="card"><b>رسم بياني</b><span>مثلث العزم ومنحنى الترخيم بيتغيروا مع الحمل.</span></div>
+      <div class="card"><b>مقارنة مواد</b><span>خشب وفولاذ وخرسانة — نفس الحمل بترخيم مختلف.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div>Eng Amer Karim · AK125</div>
+  <div class="links">
+    <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    <a href="https://github.com/amerkarim114-hab" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/amer_karim181/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* E in GPa, I in cm^4, c (half depth) in mm — typical small sections */
+  var MATS = [
+    { name:"خشب",   E:10,  I:8000,  c:100, color:"#b98a52" },
+    { name:"فولاذ", E:200, I:4000,  c:80,  color:"#9fb3c2" },
+    { name:"خرسانة", E:30, I:20000, c:150, color:"#b0a9a0" }
+  ];
+
+  var state = { L:6, P:10, a:3, mat:1 };
+  var soundOn = true;
+  var last = null;
+
+  var elToast = document.getElementById("toast");
+  var elMsg = document.getElementById("msg");
+  var dc = document.getElementById("draw");
+  var dctx = dc.getContext("2d");
+
+  function toast(t){
+    elToast.textContent = t;
+    elToast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ elToast.classList.remove("on"); }, 1600);
+  }
+  var actx = null;
+  function beep(f, d){
+    if (!soundOn) return;
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = "triangle"; o.frequency.value = f || 520;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.22));
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + (d || 0.24));
+    }catch(e){}
+  }
+
+  function compute(){
+    var L = state.L, P = state.P, a = Math.min(Math.max(state.a, 0.05), L - 0.05);
+    var b = L - a;
+    var R1 = P * b / L;
+    var R2 = P * a / L;
+    var Mmax = P * a * b / L;                       /* kN·m */
+    var mat = MATS[state.mat];
+    /* EI in N·mm² : E[GPa]=1000 N/mm² ; I[cm^4]=1e4 mm^4 */
+    var EI = (mat.E * 1000) * (mat.I * 1e4);
+    var Pn = P * 1000;                              /* N */
+    var Lmm = L * 1000, amm = a * 1000, bmm = b * 1000;
+    var big = Math.max(amm, bmm), small = Math.min(amm, bmm);
+    /* max deflection occurs under load for a simply supported beam:
+       δ = P·a²·b² / (3·E·I·L)  (exact, at the load point) */
+    var defl = (Pn * amm*amm * bmm*bmm) / (3 * EI * Lmm);   /* mm */
+    var I = mat.I * 1e4;                            /* mm^4 */
+    var M = Mmax * 1e6;                             /* N·mm */
+    var stress = M * mat.c / I;                     /* N/mm² = MPa */
+    return {
+      L:L, P:P, a:a, b:b, R1:R1, R2:R2, Mmax:Mmax,
+      defl:defl, stress:stress, mat:mat.name,
+      deflLimit: Lmm/360                              /* common L/360 serviceability limit */
+    };
+  }
+
+  function render(){
+    var r = compute();
+    last = r;
+
+    document.getElementById("s-r1").textContent = r.R1.toFixed(2);
+    document.getElementById("s-r2").textContent = r.R2.toFixed(2);
+    document.getElementById("s-m").textContent = r.Mmax.toFixed(2);
+    document.getElementById("s-d").textContent = r.defl.toFixed(2);
+    document.getElementById("s-s").textContent = r.stress.toFixed(1);
+
+    var over = r.defl > r.deflLimit;
+    elMsg.className = "msg on " + (over ? "warn" : "ok");
+    elMsg.textContent = over
+      ? ("الترخيم " + r.defl.toFixed(1) + " مم أكبر من الحد المعتاد L/360 (" + r.deflLimit.toFixed(1) + " مم) — الكمرة طرية.")
+      : ("تمام: الترخيم " + r.defl.toFixed(1) + " مم أقل من حد L/360 (" + r.deflLimit.toFixed(1) + " مم).");
+
+    drawDiagram(r);
+  }
+
+  function drawDiagram(r){
+    var W = dc.width, H = dc.height;
+    dctx.clearRect(0, 0, W, H);
+
+    var bg = dctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#07131b"); bg.addColorStop(1,"#050c12");
+    dctx.fillStyle = bg; dctx.fillRect(0,0,W,H);
+
+    dctx.direction = "rtl";
+    dctx.textAlign = "center";
+
+    var left = 70, right = W - 70, spanPx = right - left;
+
+    /* ---------- beam ---------- */
+    var beamY = 130;
+    dctx.fillStyle = "#22303a"; dctx.fillRect(left, beamY - 8, spanPx, 16);
+    dctx.strokeStyle = "rgba(180,210,230,0.35)"; dctx.lineWidth = 1.5;
+    dctx.strokeRect(left, beamY - 8, spanPx, 16);
+
+    /* supports */
+    [left, right].forEach(function(x){
+      dctx.beginPath();
+      dctx.moveTo(x, beamY + 8);
+      dctx.lineTo(x - 14, beamY + 32);
+      dctx.lineTo(x + 14, beamY + 32);
+      dctx.closePath();
+      dctx.fillStyle = "#3d5a6b"; dctx.fill();
+    });
+
+    /* load arrow at a */
+    var lx = left + (r.a / r.L) * spanPx;
+    dctx.strokeStyle = "#f2c14e"; dctx.lineWidth = 3;
+    dctx.beginPath(); dctx.moveTo(lx, beamY - 62); dctx.lineTo(lx, beamY - 12); dctx.stroke();
+    dctx.beginPath();
+    dctx.moveTo(lx, beamY - 8); dctx.lineTo(lx - 7, beamY - 22); dctx.lineTo(lx + 7, beamY - 22);
+    dctx.closePath(); dctx.fillStyle = "#f2c14e"; dctx.fill();
+    dctx.fillStyle = "#f2c14e"; dctx.font = "700 14px ui-monospace, monospace";
+    dctx.fillText("\u2066P = " + r.P + " kN\u2069", lx, beamY - 70);
+
+    /* reactions */
+    dctx.fillStyle = "#8fb6cf"; dctx.font = "600 13px ui-monospace, monospace";
+    dctx.fillText("\u2066" + r.R1.toFixed(1) + " kN\u2069", left, beamY + 52);
+    dctx.fillText("\u2066" + r.R2.toFixed(1) + " kN\u2069", right, beamY + 52);
+
+    /* dimension line */
+    dctx.strokeStyle = "rgba(180,210,230,0.30)"; dctx.lineWidth = 1;
+    dctx.beginPath(); dctx.moveTo(left, beamY + 74); dctx.lineTo(right, beamY + 74); dctx.stroke();
+    dctx.fillStyle = "rgba(230,242,250,0.6)"; dctx.font = "600 13px 'Segoe UI', Tahoma, sans-serif";
+    dctx.fillText("\u2066L = " + r.L.toFixed(1) + " م\u2069", (left + right)/2, beamY + 94);
+
+    /* ---------- bending moment diagram ---------- */
+    var mTop = 230, mH = 90, mBase = mTop + mH;
+    dctx.strokeStyle = "rgba(180,210,230,0.25)"; dctx.lineWidth = 1;
+    dctx.beginPath(); dctx.moveTo(left, mBase); dctx.lineTo(right, mBase); dctx.stroke();
+
+    dctx.beginPath();
+    dctx.moveTo(left, mBase);
+    dctx.lineTo(lx, mBase - mH);
+    dctx.lineTo(right, mBase);
+    dctx.closePath();
+    var mg = dctx.createLinearGradient(0, mBase - mH, 0, mBase);
+    mg.addColorStop(0, "rgba(143,182,207,0.55)");
+    mg.addColorStop(1, "rgba(143,182,207,0.08)");
+    dctx.fillStyle = mg; dctx.fill();
+    dctx.strokeStyle = "rgba(180,220,240,0.7)"; dctx.lineWidth = 2; dctx.stroke();
+
+    dctx.fillStyle = "rgba(230,242,250,0.75)"; dctx.font = "600 13px 'Segoe UI', Tahoma, sans-serif";
+    dctx.fillText("عزم الانحناء · أقصى " + r.Mmax.toFixed(2) + " ك.ن·م", (left + right)/2, mBase + 22);
+
+    /* ---------- deflection curve ---------- */
+    var dTop = 380, dH = 70, dBase = dTop + dH;
+    dctx.strokeStyle = "rgba(180,210,230,0.25)";
+    dctx.beginPath(); dctx.moveTo(left, dTop); dctx.lineTo(right, dTop); dctx.stroke();
+
+    /* approximate deflected shape: scaled shape function for point load */
+    dctx.beginPath();
+    for (var i = 0; i <= 100; i++){
+      var x = i/100;
+      var y = shape(x, r.a / r.L);
+      var px = left + x * spanPx;
+      var py = dTop + y * dH;
+      i === 0 ? dctx.moveTo(px, py) : dctx.lineTo(px, py);
+    }
+    dctx.strokeStyle = "#f0a35e"; dctx.lineWidth = 2.5; dctx.stroke();
+
+    dctx.fillStyle = "rgba(230,242,250,0.75)"; dctx.font = "600 13px 'Segoe UI', Tahoma, sans-serif";
+    dctx.fillText("الترخيم · أقصى " + r.defl.toFixed(2) + " مم", (left + right)/2, dBase + 26);
+
+    dctx.fillStyle = "rgba(230,242,250,0.35)";
+    dctx.font = "500 13px 'Segoe UI', Tahoma, sans-serif";
+    dctx.fillText("Eng Amer Karim · AK125", W/2, H - 12);
+  }
+
+  /* normalized deflected shape for a point load at ratio u (0..1) */
+  function shape(x, u){
+    /* piecewise cubic from beam theory, normalized to max ~1 */
+    var L = 1, a = u, b = 1 - u;
+    var y;
+    if (x <= a){
+      y = (b * x) / (6 * L) * (L*L - b*b - x*x);
+    } else {
+      var xx = L - x;
+      y = (a * xx) / (6 * L) * (L*L - a*a - xx*xx);
+    }
+    var maxY = (a * b * (a + 2*b) * Math.sqrt(3*a*(a + 2*b))) / (27 * Math.pow(1, 1));
+    /* simple normalization: compute numeric max */
+    var peak = 0;
+    for (var i = 0; i <= 200; i++){
+      var t = i/200;
+      var v;
+      if (t <= a) v = (b * t) / 6 * (1 - b*b - t*t);
+      else { var q = 1 - t; v = (a * q) / 6 * (1 - a*a - q*q); }
+      if (v > peak) peak = v;
+    }
+    return peak > 0 ? (y / peak) : 0;
+  }
+
+  /* ---------- inputs ---------- */
+  function syncInputs(){
+    document.getElementById("lVal").textContent = state.L.toFixed(1) + " م";
+    document.getElementById("pVal").textContent = state.P.toFixed(1) + " كيلونيوتن";
+    document.getElementById("aVal").textContent = state.a.toFixed(1) + " م";
+    var pos = document.getElementById("pos");
+    pos.max = String(state.L);
+    if (state.a > state.L - 0.1){ state.a = state.L - 0.1; pos.value = String(state.a); }
+  }
+
+  document.getElementById("span").addEventListener("input", function(){
+    state.L = Number(this.value);
+    if (state.a > state.L) state.a = state.L / 2;
+    document.getElementById("pos").value = String(state.a);
+    syncInputs(); render();
+  });
+  document.getElementById("load").addEventListener("input", function(){
+    state.P = Number(this.value);
+    syncInputs(); render();
+  });
+  document.getElementById("pos").addEventListener("input", function(){
+    state.a = Number(this.value);
+    syncInputs(); render();
+  });
+
+  MATS.forEach(function(m, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = m.name;
+    b.setAttribute("aria-pressed", String(i === state.mat));
+    b.addEventListener("click", function(){
+      state.mat = i;
+      Array.prototype.forEach.call(document.getElementById("mats").children, function(c){
+        c.setAttribute("aria-pressed", String(c === b));
+      });
+      render(); beep(560, 0.14);
+    });
+    document.getElementById("mats").appendChild(b);
+  });
+
+  document.getElementById("calcBtn").addEventListener("click", function(){
+    render(); beep(700, 0.18); toast("اتحسب");
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var r = last || compute();
+    var txt = "جسر — Eng Amer Karim · AK125\n" +
+      "البحر " + r.L.toFixed(1) + " م · الحمل " + r.P.toFixed(0) + " ك.ن على " + r.a.toFixed(1) + " م من الشمال\n" +
+      "ردود الأفعال: " + r.R1.toFixed(2) + " و " + r.R2.toFixed(2) + " ك.ن\n" +
+      "أقصى عزم: " + r.Mmax.toFixed(2) + " ك.ن·م\n" +
+      "أقصى ترخيم: " + r.defl.toFixed(2) + " مم (الحد L/360 = " + r.deflLimit.toFixed(1) + " مم)\n" +
+      "أقصى إجهاد: " + r.stress.toFixed(1) + " ميجاباسكال · المادة: " + r.mat;
+    function ok(){ toast("النتيجة اتنسخت"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fb(txt, ok); });
+    } else fb(txt, ok);
+  });
+  function fb(txt, ok){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ toast("مش قادر ينسخ من المتصفح ده"); }
+    document.body.removeChild(ta);
+  }
+
+  var sBtn = document.getElementById("soundBtn");
+  sBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    sBtn.textContent = "الصوت: " + (soundOn ? "مفتوح" : "مقفول");
+    sBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) beep(660, 0.12);
+  });
+
+  function tick(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- scene: bridge at night ---------- */
+  var cv = document.getElementById("scene");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var raf = 0, t0 = performance.now();
+
+  function size(){
+    var r = cv.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width));
+    H = Math.max(130, Math.round(r.height));
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+
+  function draw(now){
+    var t = (now - t0)/1000;
+    ctx.clearRect(0,0,W,H);
+
+    var sky = ctx.createLinearGradient(0,0,0,H*0.7);
+    sky.addColorStop(0,"#061019"); sky.addColorStop(1,"#0d2030");
+    ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+
+    /* stars */
+    for (var i = 0; i < 26; i++){
+      var sx = ((i*97) % 1000)/1000 * W;
+      var sy = ((i*61) % 1000)/1000 * H*0.45;
+      ctx.fillStyle = "rgba(220,240,255," + (0.2 + 0.4*Math.abs(Math.sin(t*0.8 + i))).toFixed(2) + ")";
+      ctx.fillRect(sx, sy, 1.4, 1.4);
+    }
+
+    /* water */
+    var wy = H*0.72;
+    var water = ctx.createLinearGradient(0, wy, 0, H);
+    water.addColorStop(0,"#0b2434"); water.addColorStop(1,"#050d14");
+    ctx.fillStyle = water; ctx.fillRect(0, wy, W, H-wy);
+
+    /* bridge deck */
+    var dy = H*0.62;
+    ctx.fillStyle = "#2b3f4d"; ctx.fillRect(0, dy, W, 10);
+    ctx.fillStyle = "rgba(180,210,230,0.18)"; ctx.fillRect(0, dy, W, 2);
+
+    /* pylons + cables */
+    ctx.strokeStyle = "rgba(150,185,210,0.55)"; ctx.lineWidth = 2;
+    [W*0.22, W*0.55, W*0.85].forEach(function(px, k){
+      ctx.beginPath(); ctx.moveTo(px, dy); ctx.lineTo(px, dy - H*0.30); ctx.stroke();
+      for (var c = 1; c <= 4; c++){
+        ctx.beginPath();
+        ctx.moveTo(px, dy - H*0.30);
+        ctx.lineTo(px - W*0.06*c, dy);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(px, dy - H*0.30);
+        ctx.lineTo(px + W*0.06*c, dy);
+        ctx.stroke();
+      }
+    });
+
+    /* lights along the deck */
+    for (var L = 0; L < 9; L++){
+      var lx2 = W*0.06 + L*(W*0.11);
+      var a2 = 0.5 + 0.5*Math.abs(Math.sin(t*1.6 + L));
+      ctx.beginPath(); ctx.arc(lx2, dy - 3, 2.4, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(255,214,150," + a2.toFixed(2) + ")"; ctx.fill();
+      /* reflection */
+      ctx.beginPath(); ctx.ellipse(lx2, wy + 12, 3, 8, 0, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(255,214,150," + (a2*0.18).toFixed(2) + ")"; ctx.fill();
+    }
+
+    /* a car crossing */
+    var carX = ((t*0.10) % 1.2) * W - W*0.1;
+    ctx.fillStyle = "rgba(240,169,124,0.9)";
+    ctx.fillRect(carX, dy - 7, 14, 5);
+    ctx.beginPath();
+    ctx.moveTo(carX - 26, dy - 4);
+    ctx.lineTo(carX - 4, dy - 6);
+    ctx.lineTo(carX - 4, dy - 1);
+    ctx.lineTo(carX - 26, dy - 1);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(255,236,190,0.16)"; ctx.fill();
+
+    /* water ripples */
+    ctx.strokeStyle = "rgba(150,190,220,0.16)"; ctx.lineWidth = 1;
+    for (var r = 0; r < 5; r++){
+      var yy = wy + 8 + r*8;
+      ctx.beginPath();
+      for (var x = 0; x <= W; x += 10){
+        var y2 = yy + Math.sin(x*0.03 + t*0.9 + r)*1.6;
+        x === 0 ? ctx.moveTo(x, y2) : ctx.lineTo(x, y2);
+      }
+      ctx.stroke();
+    }
+
+    var vig = ctx.createRadialGradient(W/2,H*0.5,H*0.3,W/2,H*0.5,H*1.05);
+    vig.addColorStop(0,"rgba(0,0,0,0)"); vig.addColorStop(1,"rgba(0,0,0,0.55)");
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", function(){
+    cancelAnimationFrame(raf); size(); raf = requestAnimationFrame(draw);
+  });
+  size(); raf = requestAnimationFrame(draw);
+
+  /* test hook */
+  window.__gisr = {
+    state: state,
+    mats: MATS.map(function(m){ return m.name; }),
+    set: function(L, P, a, matIdx){
+      if (typeof L === "number"){ state.L = L; document.getElementById("span").value = String(L); }
+      if (typeof P === "number"){ state.P = P; document.getElementById("load").value = String(P); }
+      if (typeof a === "number"){ state.a = Math.min(a, state.L - 0.05); document.getElementById("pos").value = String(state.a); }
+      if (typeof matIdx === "number") state.mat = matIdx;
+      syncInputs(); render();
+      var r = last;
+      return {
+        R1:Number(r.R1.toFixed(3)), R2:Number(r.R2.toFixed(3)),
+        Mmax:Number(r.Mmax.toFixed(3)), defl:Number(r.defl.toFixed(4)),
+        stress:Number(r.stress.toFixed(3)), mat:r.mat,
+        limit:Number(r.deflLimit.toFixed(2))
+      };
+    },
+    compute: compute
+  };
+
+  syncInputs();
+  render();
+})();
+</script>
+</body>
+</html>
